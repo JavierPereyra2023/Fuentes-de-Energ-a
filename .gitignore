@@ -1,0 +1,10 @@
+# Artifacts de tooling/build (no runtime). Vercel los serviría tal cual.
+/output/
+
+# Dependencias y node_modules (por si algún día se usa build local)
+/node_modules/
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
