@@ -22,6 +22,7 @@ D:\nucle-ar\
 │   ├── atomos.html             # Estructura del átomo (ámbar #F59E0B)
 │   ├── cosmicos.html           # Rayos cósmicos (violeta #7C4DFF)
 │   ├── dosis.html              # Dosis y protección radiológica (teal #14B8A6) — Gy/Sv/mSv, límites ARN, radón, ALARA
+│   ├── electricidad.html        # Electricidad y circuitos (amarillo #FACC15) — electrostática, electrodinámica, Ohm, serie/paralelo/mixto
 │   ├── espectro.html           # Espectro electromagnético (violeta #7C4DFF)
 │   ├── energias.html           # Otras fuentes de energía (verde esmeralda #10B981) — hub de 4 secciones, grid de 9 cards a energias\, sin SVG
 │   ├── fision.html             # Fisión (rojo #DC2626)
@@ -112,7 +113,7 @@ Para validar enlaces locales, anchors y el patrón de secciones, ejecutar el ver
 - 5 secciones + marquee + footer: hero, marquee, qué es, fisión vs fusión, Argentina, temas, footer (las secciones `centrales`/`aplicaciones`/`seguridad`/`recursos` ya no existen)
 - Color de acento: cian radioactivo `#00E5FF` (paleta `nucleo` en `tailwind.config`, sin clave `accent`; usa `cyan`/`cyanLight`/`cyanDark`)
 - Imágenes de Wikimedia Commons (URLs verificadas) y Unsplash
-- Grid de 18 tarjetas de temas (`#temas`) numeradas 01–18 enlazando a las páginas de conceptos (incluye Fusión 12, Espectro EM 13, Medicina Nuclear 14, Otras Energías 15, Dosis 16, Residuos 17 y La Nuclear en el Mundo 18; las tarjetas de Fusión, Otras Energías, Dosis, Residuos y Mundo usan clases Tailwind estándar `blue-500`/`emerald-500`/`teal-500`/`yellow-500`/`blue-600` porque esos colores no están en la paleta `nucleo`)
+- Grid de 20 tarjetas de temas (`#temas`) numeradas 01–20 enlazando a las páginas de conceptos (incluye Fusión 12, Espectro EM 13, Medicina Nuclear 14, Otras Energías 15, Dosis 16, Residuos 17, Mundo 18, Espacial 19 y Electricidad 20; las tarjetas de Fusión, Otras Energías, Dosis, Residuos, Mundo, Espacial y Electricidad usan clases Tailwind estándar `blue-500`/`emerald-500`/`teal-500`/`yellow-500`/`blue-600`/`cyan-500`/`yellow-500` porque esos colores no están en la paleta `nucleo`)
 - Nav incluye: Fundamentos, Conceptos, Argentina, Instituciones, Películas, Temas, Revista
 - Marquee incluye TANDAR. Timeline argentina incluye hito 1985 (TANDAR)
 - Colores adicionales en paleta: `fucsia` (#EC4899), `indigo` (#4F46E5)
@@ -147,6 +148,7 @@ Plantilla común (15 páginas con secciones numeradas):
 | Átomos | `#F59E0B` ámbar | `lucide:atom` | Estructura atómica, Schrödinger |
 | Cósmicos | `#7C4DFF` violeta | `lucide:particles` | Rayos cósmicos, Pierre Auger |
 | Dosis | `#14B8A6` teal | `lucide:shield` | Gy/Sv/mSv, dosis típicas, límites ICRP/ARN, radón, dosimetría, tiempo/distancia/blindaje, ALARA |
+| Electricidad | `#FACC15` amarillo | `lucide:bolt` | Electrostática, electrodinámica, Ohm, serie/paralelo, mixto, potencia |
 | Espectro | `#7C4DFF` violeta | `lucide:radio` | Espectro electromagnético |
 | Energías | `#10B981` verde esmeralda | `lucide:leaf` | Matriz argentina, renovables (hidro, eólica, solar, biomasa, geotermia), fósiles, emisiones CO₂, nuclear en la matriz |
 | Fisión | `#DC2626` rojo | `lucide:split` | Reacción en cadena, U-235 |

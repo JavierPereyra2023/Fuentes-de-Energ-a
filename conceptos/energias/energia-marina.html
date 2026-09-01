@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energía Marina (Mareomotriz y Undimotriz) — Otras Fuentes de Energía | Energía Nuclear</title>
+  <meta name="description" content="Energía marina: mareomotriz (por la gravedad Sol-Luna) y undimotriz (por las olas). Potencial en la costa atlántica argentina y panorama mundial.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Energía Nuclear">
+  <meta property="og:title" content="Energía Marina — Mareomotriz y Undimotriz | Energía Nuclear">
+  <meta property="og:description" content="Energía marina: mareomotriz y undimotriz. Caso argentino y panorama mundial.">
+  <meta property="og:image" content="https://fuentes-de-energ-a.vercel.app/assets/generated/hero-laboratorio-nuclear.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js" crossorigin="anonymous" integrity="sha384-GYcZF/Xz4/6ZHVch5eVcYcyWmSCvO3+ffsxF+B9hfRyc3XCkSws7SO5ZSGqHlUNH"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" crossorigin="anonymous" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nucleo: {
+              black: '#06090C', dark: '#0B1014', gray: '#141A20', mid: '#1C232A',
+              silver: '#A8B5BD', silverLight: '#C8D4DC', silverDark: '#5A6B72',
+              accent: '#1E40AF', accentLight: '#3B82F6', accentDark: '#1E3A8A',
+              cyan: '#00E5FF', cyanLight: '#5BF2FF', cyanDark: '#00B8D4',
+              warning: '#FFB300', warningDark: '#C77F00',
+            }
+          },
+          fontFamily: {
+            heading: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Cormorant Garamond', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    ::selection { background: #1E40AF; color: #06090C; }
+    body { font-family: 'Cormorant Garamond', Georgia, serif; background: #06090C; color: #C8D4DC; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #06090C; }
+    ::-webkit-scrollbar-thumb { background: #1E40AF; border-radius: 3px; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reading-bar { position: fixed; top: 0; left: 0; height: 3px; background: #1E40AF; width: 0%; transition: width 0.15s ease-out; z-index: 9999; }
+    .section-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: rgba(30, 64, 175, 0.3); line-height: 1; }
+    .accent-line { width: 60px; height: 3px; background: linear-gradient(90deg, #1E40AF, #3B82F6); }
+    .inline-stat { display: inline-flex; align-items: baseline; gap: 0.3rem; padding: 0.1em 0.4em; background: rgba(30,64,175,0.12); border-bottom: 2px solid #1E40AF; font-family: 'Inter', sans-serif; font-weight: 600; color: #3B82F6; }
+    .equation-block { font-family: 'Inter', sans-serif; padding: 1.5rem 2rem; margin: 2rem 0; background: rgba(30,64,175,0.04); border-left: 3px solid #1E40AF; font-size: 1.1rem; color: #3B82F6; overflow-x: auto; }
+    .equation-block .eq-label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #1E40AF; margin-bottom: 0.5rem; }
+    .pull-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.6rem; line-height: 1.4; color: #C8D4DC; padding: 1rem 0 1rem 1.5rem; border-left: 4px solid #1E40AF; margin: 2.5rem 0; }
+    .dato-box { font-family: 'Inter', sans-serif; background: rgba(255, 179, 0, 0.04); border-left: 3px solid #FFB300; padding: 14px 18px; margin: 24px 0; border-radius: 0 8px 8px 0; font-size: 14px; color: #C8D4DC; }
+    .dato-box .dato-label { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #FFB300; margin-bottom: 6px; }
+    .chip { display: inline-block; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; background: rgba(30,64,175,0.12); color: #3B82F6; border: 1px solid rgba(30,64,175,0.25); }
+    .chip-yellow { background: rgba(255,179,0,0.12); color: #FFB300; border-color: rgba(255,179,0,0.25); }
+    .chip-red { background: rgba(220,38,38,0.12); color: #F87171; border-color: rgba(220,38,38,0.25); }
+    .sibling-link { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; border: 1px solid rgba(255,255,255,0.06); transition: all 0.3s ease; text-decoration: none; }
+    .sibling-link:hover { border-color: rgba(30,64,175,0.3); background: rgba(30,64,175,0.04); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(30,64,175,0.15); }
+    .sibling-link-biomasa { border-color: rgba(38,166,154,0.15); }
+    .sibling-link-biomasa:hover { border-color: rgba(38,166,154,0.4); background: rgba(38,166,154,0.04); box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(38,166,154,0.15); }
+    .sibling-link-geotermia { border-color: rgba(255,110,64,0.15); }
+    .sibling-link-geotermia:hover { border-color: rgba(255,110,64,0.4); background: rgba(255,110,64,0.04); box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,110,64,0.15); }
+    .glow-blue { box-shadow: 0 0 40px rgba(30,64,175,0.4), inset 0 0 20px rgba(30,64,175,0.2); }
+    .toc-sidebar { position: absolute; top: 0; right: -230px; width: 180px; }
+    .toc-inner { position: sticky; top: 5rem; }
+    .toc-inner .toc-title { font-family: 'Inter', sans-serif; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: #5A6B72; margin-bottom: 0.75rem; }
+    .toc-inner a { display: flex; align-items: baseline; gap: 0.4rem; padding: 0.3rem 0 0.3rem 0.75rem; font-family: 'Inter', sans-serif; font-size: 11px; color: #5A6B72; text-decoration: none; border-left: 2px solid transparent; transition: all 0.2s ease; margin-bottom: 1px; }
+    .toc-inner a:hover { color: #C8D4DC; border-left-color: rgba(30,64,175,0.3); }
+    .toc-inner a.active { color: #3B82F6; border-left-color: #1E40AF; font-weight: 600; }
+    .toc-inner a .num { font-weight: 700; font-size: 9px; color: #1E40AF; min-width: 1.2rem; }
+    .toc-mobile-btn { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 100; width: 44px; height: 44px; border-radius: 50%; background: #1E40AF; color: #fff; display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 20px rgba(30,64,175,0.4); border: none; transition: transform 0.2s; }
+    .toc-mobile-btn:hover { transform: scale(1.1); }
+    .toc-overlay { position: fixed; inset: 0; background: rgba(6,9,12,0.96); z-index: 200; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+    .toc-overlay.open { display: flex; }
+    .toc-overlay a { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #5A6B72; text-decoration: none; transition: color 0.2s; }
+    .toc-overlay a:hover { color: #3B82F6; }
+    .toc-overlay .close-toc { position: absolute; top: 2rem; right: 2rem; width: 40px; height: 40px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: background 0.2s; }
+    .toc-overlay .close-toc:hover { background: rgba(30,64,175,0.2); }
+    @media (max-width: 1279px) { .toc-sidebar { display: none; } .toc-mobile-btn { display: flex; } }
+    @media (min-width: 1280px) { .toc-mobile-btn { display: none; } .toc-overlay { display: none !important; } }
+    .glosario { border-bottom: 1px dotted; cursor: help; position: relative; }
+    .glosario::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: #1C232A; color: #C8D4DC; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 400; padding: 0.35rem 0.6rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 999; }
+    .glosario:hover::after { opacity: 1; }
+    .credits { font-family: 'Inter', sans-serif; font-size: 10.5px; line-height: 1.5; }
+
+    /* Modelo 3D interactivo (sec05) */
+    .energy3d-shell { position: relative; overflow: hidden; border: 1px solid rgba(30,64,175,0.3); border-radius: 10px; background: #06090C; box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.02) inset; }
+    .energy3d-frame { display: block; width: 100%; height: 660px; border: 0; background: #06090C; }
+    .energy3d-status { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; background: radial-gradient(circle at center, rgba(30,64,175,.09), rgba(6,9,12,.97) 68%); color: #C8D4DC; font-family: 'Inter', sans-serif; transition: opacity .25s ease, visibility .25s ease; }
+    .energy3d-status.is-ready { opacity: 0; visibility: hidden; pointer-events: none; }
+    .energy3d-status strong { color: #3B82F6; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+    .energy3d-status p { max-width: 440px; margin: 0; font-size: 13px; line-height: 1.55; }
+    .energy3d-status-actions { display: none; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .energy3d-status-actions.is-visible { display: flex; }
+    .energy3d-button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 8px 11px; border: 1px solid rgba(255,255,255,.22); border-radius: 6px; background: rgba(6,9,12,.85); color: #f3f7f4; backdrop-filter: blur(12px); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: border-color .2s, background .2s; }
+    .energy3d-button:hover:not(:disabled) { border-color: rgba(30,64,175,.85); background: rgba(11,16,20,.94); }
+    .energy3d-button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .energy3d-back { display: none; }
+    .energy3d-shell:fullscreen { width: 100vw; height: 100vh; border: 0; border-radius: 0; background: #06090C; }
+    .energy3d-shell:fullscreen .energy3d-frame { width: 100%; height: 100%; }
+    .energy3d-shell:fullscreen .energy3d-enter { display: none; }
+    .energy3d-shell:fullscreen .energy3d-back { display: inline-flex; }
+    .energy3d-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; min-height: 660px; padding: 60px 24px; text-align: center; background: radial-gradient(ellipse at center, rgba(30,64,175,0.05), transparent 70%); }
+    .energy3d-placeholder p { margin: 0; }
+    @media (max-width: 767px) {
+      .energy3d-frame, .energy3d-placeholder { height: 720px; min-height: 720px; }
+      .energy3d-actions { top: 64px; right: 10px; }
+      .energy3d-button { min-height: 34px; padding: 7px 9px; font-size: 9px; }
+    }
+    @media (orientation: landscape) and (max-height: 620px) { .energy3d-frame { height: 560px; } .energy3d-placeholder { min-height: 560px; } }
+    @media (min-width: 1024px) { .energy3d-frame { height: clamp(500px, 56vh, 600px); } .energy3d-placeholder { min-height: clamp(500px, 56vh, 600px); } }
+  </style>
+  <!-- Contención responsive compartida para fórmulas y medios científicos -->
+  <style id="responsive-content-safety">
+    html, body { max-width: 100%; overflow-x: clip; }
+    img, svg, video, canvas, iframe { max-width: 100%; }
+    mjx-container[jax="CHTML"][display="true"],
+    .equation-block,
+    .dato-box,
+    p:has(mjx-container) {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-inline: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 767px) {
+      .glosario::after {
+        position: fixed;
+        inset: auto 1rem 4.75rem;
+        width: auto;
+        max-width: none;
+        white-space: normal;
+        transform: none;
+      }
+      mjx-container[jax="CHTML"][display="true"] { padding-bottom: .35rem; }
+      table { max-width: 100%; }
+    }
+  </style>
+
+</head>
+<body>
+<div class="reading-bar" id="reading-bar"></div>
+
+<nav class="fixed top-0 left-0 right-0 z-50" style="background: rgba(6,9,12,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.05);">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="flex items-center justify-between h-14 md:h-16">
+      <div class="flex items-center gap-2 text-xs flex-wrap">
+        <a href="../../inicio.html" class="text-nucleo-silverDark hover:text-nucleo-accent transition-colors flex items-center gap-1">
+          <span class="iconify text-nucleo-silverDark" data-icon="lucide:home" data-width="14"></span>
+          <span class="hidden sm:inline">Inicio</span>
+        </a>
+        <span class="text-nucleo-accent/60">/</span>
+        <a href="../../inicio.html#temas" class="text-nucleo-silverDark hover:text-nucleo-accent transition-colors">Conceptos</a>
+        <span class="text-nucleo-accent/60">/</span>
+        <a href="../energias.html" class="text-nucleo-silverDark hover:text-nucleo-accent transition-colors">Otras Energías</a>
+        <span class="text-nucleo-accent/60">/</span>
+        <span class="text-nucleo-accent font-semibold">Energía Marina</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-[9px] font-bold uppercase tracking-wider bg-nucleo-accent/15 text-nucleo-accent px-2.5 py-1 hidden sm:inline">Fuente Renovable</span>
+        <a href="../energias.html" class="text-[11px] font-bold uppercase tracking-wider text-nucleo-silver hover:text-white transition-all duration-200 hidden sm:flex items-center gap-1 hover:bg-white/5 px-3 py-1.5 rounded-sm">
+          <span>Todas las fuentes</span>
+          <span class="iconify" data-icon="lucide:arrow-right" data-width="14"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="relative pt-24 pb-12 md:pt-32 md:pb-16 bg-nucleo-black overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.06]" style="background-image: radial-gradient(circle at 30% 50%, #1E40AF 1px, transparent 1px), radial-gradient(circle at 70% 30%, #1E40AF 1px, transparent 1px); background-size: 60px 60px, 80px 80px;"></div>
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse 60% 50% at 20% 50%, rgba(30,64,175,0.18) 0%, transparent 65%); pointer-events: none;"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-6">
+    <div class="max-w-4xl">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="accent-line"></div>
+        <span class="text-[11px] font-bold uppercase tracking-[0.3em] text-nucleo-accent">Fuente de Energía · Renovable</span>
+      </div>
+      <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold uppercase leading-[1.05] tracking-tight text-white mb-5">
+        Energía<br>
+        <span class="text-nucleo-accent">Marina</span>
+      </h1>
+      <p class="text-base md:text-xl text-nucleo-silver max-w-2xl leading-relaxed mb-6">
+        La que viene del mar: la <strong class="text-nucleo-accentLight">mareomotriz</strong> aprovecha el subir y bajar de las mareas (mareas gravitatorias Sol–Luna), y la <strong class="text-nucleo-accentLight">undimotriz</strong> la energía cinética de las olas. Argentina tiene costa atlántica pero la amplitud de marea es modesta; el potencial real está en otras costas del mundo.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <span class="chip">Renovable</span>
+        <span class="chip">Predecible (mareas)</span>
+        <span class="chip">5 – 25 g CO₂/kWh</span>
+        <span class="chip chip-red">Sin plantas en Argentina</span>
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-nucleo-silverDark ml-2 flex items-center gap-1" style="font-family:'Inter',sans-serif;">
+          <span class="iconify" data-icon="lucide:clock" data-width="12"></span>
+          ~8 min de lectura
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16" style="overflow:visible;">
+  <main class="max-w-4xl mx-auto relative">
+
+    <aside class="toc-sidebar" aria-label="Tabla de contenidos">
+      <div class="toc-inner">
+        <div class="toc-title">En esta página</div>
+        <a href="#sec01"><span class="num">01</span> Cómo funciona</a>
+        <a href="#sec02"><span class="num">02</span> Ubicación en Argentina</a>
+        <a href="#sec03"><span class="num">03</span> Potencia generada</a>
+        <a href="#sec04"><span class="num">04</span> Ventajas y desventajas</a>
+        <a href="#sec05"><span class="num">05</span> Modelo 3D</a>
+      </div>
+    </aside>
+
+    <button class="toc-mobile-btn" id="tocMobileBtn" aria-label="Abrir tabla de contenidos">
+      <span class="iconify" data-icon="lucide:list" data-width="20"></span>
+    </button>
+    <div class="toc-overlay" id="tocOverlay">
+      <button class="close-toc" id="tocClose">✕</button>
+      <a href="#sec01" class="toc-mobile-link">01 · Cómo funciona</a>
+      <a href="#sec02" class="toc-mobile-link">02 · Ubicación en Argentina</a>
+      <a href="#sec03" class="toc-mobile-link">03 · Potencia generada</a>
+      <a href="#sec04" class="toc-mobile-link">04 · Ventajas y desventajas</a>
+      <a href="#sec05" class="toc-mobile-link">05 · Modelo 3D</a>
+    </div>
+
+    <!-- SEC 01 · CÓMO FUNCIONA -->
+    <section class="reveal mb-16" id="sec01">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-num">01</span>
+        <div class="accent-line"></div>
+        <h2 class="font-heading text-xl md:text-2xl font-bold text-white uppercase tracking-tight">¿Cómo funciona la energía marina?</h2>
+      </div>
+      <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed mb-4">
+        Bajo el nombre de "energía marina" se agrupan varias tecnologías que aprovechan distintos movimientos del mar. Las dos principales son la <strong class="text-nucleo-accentLight">mareomotriz</strong> (mareas) y la <strong class="text-nucleo-accentLight">undimotriz</strong> (olas). Ambas son renovables y muy predecibles —algo raro en el mundo de las energías limpias.
+      </p>
+
+      <h3 class="font-heading text-lg font-bold text-white mt-8 mb-3">A · Mareomotriz: la marea como embalse</h3>
+      <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed mb-4">
+        La marea es el sube-y-baja del nivel del mar que se repite dos veces por día. La causa es la <span class="glosario" data-tip="Atracción gravitatoria del Sol y la Luna sobre el agua del mar">atracción gravitatoria</span> de la Luna y, en menor medida, del Sol. Donde la costa tiene la forma adecuada (una bahía que se pueda cerrar), se construye un dique con turbinas: cuando sube la marea, el agua entra; cuando baja, sale. En ambos sentidos mueve las turbinas.
+      </p>
+      <div class="space-y-3 my-6">
+        <div class="p-4 bg-nucleo-dark border border-white/5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-nucleo-accent" style="font-family:'Inter',sans-serif;">1 · Se elige la bahía</span>
+          <p class="text-sm text-nucleo-silver mt-1 leading-relaxed">El lugar tiene que tener gran amplitud de marea (más de 5 metros) y un cierre natural que minimice la obra civil. La diferencia de altura entre pleamar y bajamar es la "caída" útil, lo mismo que en una represa hidroeléctrica.</p>
+        </div>
+        <div class="p-4 bg-nucleo-dark border border-white/5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-nucleo-accent" style="font-family:'Inter',sans-serif;">2 · Se construye el dique</span>
+          <p class="text-sm text-nucleo-silver mt-1 leading-relaxed">Se levanta una represa baja con compuertas y turbinas <span class="glosario" data-tip="Turbinas que pueden generar tanto con la marea subiendo como bajando">bulbo</span> especiales, aptas para que el agua circule en los dos sentidos.</p>
+        </div>
+        <div class="p-4 bg-nucleo-dark border border-white/5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-nucleo-accent" style="font-family:'Inter',sans-serif;">3 · La marea mueve la turbina</span>
+          <p class="text-sm text-nucleo-silver mt-1 leading-relaxed">Con la marea entrante, el agua pasa por las turbinas y genera electricidad. Al bajar, se repite el proceso a la inversa. La generación se repite cuatro veces por día (dos pleamares y dos bajamares).</p>
+        </div>
+        <div class="p-4 bg-nucleo-dark border border-white/5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-nucleo-accent" style="font-family:'Inter',sans-serif;">4 · Se envía a la red</span>
+          <p class="text-sm text-nucleo-silver mt-1 leading-relaxed">Los generadores alimentan una subestación costera y la electricidad viaja hasta los centros de consumo, igual que cualquier central.</p>
+        </div>
+      </div>
+      <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed mb-4">
+        La potencia disponible sigue el mismo planteo que una central hidroeléctrica: depende del caudal y del salto de agua. En este caso, la "caída" es la amplitud de marea.
+      </p>
+      <div class="equation-block">
+        <span class="eq-label">Potencia teórica mareomotriz</span>
+        \[ P \;=\; \rho\, g\, Q\, h \]
+        <p class="text-xs text-nucleo-silverDark mt-3" style="font-family:'Inter',sans-serif; line-height: 1.6;">
+          Donde <span class="inline-stat">ρ</span> ≈ 1 025 kg/m³ (densidad del agua de mar), <span class="inline-stat">g</span> = 9,8 m/s², <span class="inline-stat">Q</span> es el caudal que pasa por las turbinas y <span class="inline-stat">h</span> la amplitud de marea. La diferencia con la hidroeléctrica es que <em>h</em> cambia con el tiempo siguiendo un patrón astronómico predecible.
+        </p>
+      </div>
+
+      <h3 class="font-heading text-lg font-bold text-white mt-10 mb-3">B · Undimotriz: la energía de las olas</h3>
+      <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed mb-4">
+        Las olas transportan <span class="glosario" data-tip="Energía que tiene un cuerpo por estar en movimiento">energía cinética</span> y <span class="glosario" data-tip="Energía asociada a la posición, en este caso la altura de la cresta de la ola">potencial</span> generada por el viento. La undimotriz convierte ese movimiento en electricidad con dispositivos muy variados:
+      </p>
+      <ul class="space-y-2 mb-6">
+        <li class="flex items-start gap-2 text-base text-nucleo-silver">
+          <span class="text-nucleo-accent mt-0.5 text-sm">✦</span>
+          <span><strong class="text-nucleo-accentLight">Columna de agua oscilante</strong>: una cámara semisumergida con una columna de aire que sube y baja por el movimiento de la ola, moviendo una turbina Wells.</span>
+        </li>
+        <li class="flex items-start gap-2 text-base text-nucleo-silver">
+          <span class="text-nucleo-accent mt-0.5 text-sm">✦</span>
+          <span><strong class="text-nucleo-accentLight">Boya absorbedora (Pelamis)</strong>: boyas que ondulan siguiendo el oleaje; el movimiento relativo entre ellas acciona generadores hidráulicos internos.</span>
+        </li>
+        <li class="flex items-start gap-2 text-base text-nucleo-silver">
+          <span class="text-nucleo-accent mt-0.5 text-sm">✦</span>
+          <span><strong class="text-nucleo-accentLight">Convertidor de sobrepaso</strong>: la ola sube por una rampa, llena un depósito elevado y al bajar mueve una turbina convencional.</span>
+        </li>
+      </ul>
+      <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed mb-4">
+        La undimotriz es menos madura que la mareomotriz: los prototipos llevan décadas probándose y pocos llegaron a escala comercial. Comparte con ella el hecho de que el mar es denso (ρ ≈ 1 025 kg/m³), así que con poco volumen de agua se obtiene mucha potencia.
+      </p>
+    </section>
+
+    <!-- SEC 02 · UBICACIÓN EN ARGENTINA -->
+    <section class="reveal mb-16" id="sec02">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-num">02</span>
+        <div class="accent-line"></div>
+        <h2 class="font-heading text-xl md:text-2xl font-bold text-white uppercase tracking-tight">Ubicación en Argentina</h2>
+      </div>
+      <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed mb-4">
+        Argentina tiene unos <strong class="text-nucleo-accentLight">4 700 km de costa atlántica</strong>, pero la amplitud de marea en la mayor parte del litoral es <strong class="text-nucleo-accentLight">menor a 2 metros</strong>: demasiado chica para una central mareomotriz de gran escala. El potencial se concentra en tres zonas:
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-4 my-6">
+        <div class="p-5 bg-nucleo-dark border border-white/5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-nucleo-accent" style="font-family:'Inter',sans-serif;">Santa Cruz</span>
+          <h4 class="font-heading text-lg font-bold text-white mt-1 mb-2">Golfo San Jorge y Bahía Grande</h4>
+          <p class="text-sm text-nucleo-silver leading-relaxed">La costa patagónica austral tiene amplitudes de marea de 4–8 metros en algunos puntos. Es la zona con mayor potencial real del país, aunque la densidad de población y la red eléctrica son bajas.</p>
+        </div>
+        <div class="p-5 bg-nucleo-dark border border-white/5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-nucleo-accent" style="font-family:'Inter',sans-serif;">Río Negro</span>
+          <h4 class="font-heading text-lg font-bold text-white mt-1 mb-2">Golfo San Matías (San Antonio Oeste)</h4>
+          <p class="text-sm text-nucleo-silver leading-relaxed">Bahía cerrada con amplitud de marea en torno a 6 metros. Es un sitio natural candidato a embalse mareomotriz, aunque nunca se construyó uno.</p>
+        </div>
+        <div class="p-5 bg-nucleo-dark border border-white/5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-nucleo-accent" style="font-family:'Inter',sans-serif;">Tierra del Fuego</span>
+          <h4 class="font-heading text-lg font-bold text-white mt-1 mb-2">Estrecho de Magallanes</h4>
+          <p class="text-sm text-nucleo-silver leading-relaxed">La onda de marea atlántica se amplifica al entrar en el estrecho, con registros de hasta 8 metros en algunas bahías interiores. Clima extremo y lejanía: cualquier proyecto sería costoso.</p>
+        </div>
+        <div class="p-5 bg-nucleo-dark border border-white/5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-nucleo-accent" style="font-family:'Inter',sans-serif;">Costa atlántica norte</span>
+          <h4 class="font-heading text-lg font-bold text-white mt-1 mb-2">Bahía Samborombón (Buenos Aires)</h4>
+          <p class="text-sm text-nucleo-silver leading-relaxed">La amplitud de marea es muy chica (≈ 0,5 m), no apta para mareomotriz. Sí es interesante para undimotriz a pequeña escala, combinado con uso turístico y de investigación.</p>
+        </div>
+      </div>
+
+      <div class="dato-box my-6">
+        <span class="dato-label">Dato clave</span>
+        <p>Argentina no tiene <strong class="text-nucleo-accentLight">ninguna central mareomotriz ni undimotriz en operación ni en construcción</strong>. La energía marina es, por ahora, un tema de potencial y panorama mundial, más que un capítulo de la matriz eléctrica nacional.</p>
+      </div>
+      <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed">
+        En la <a href="../energias.html" class="text-nucleo-accent underline decoration-dotted underline-offset-4 hover:text-nucleo-accentLight">matriz argentina</a> predominan otras fuentes: gas natural, hidroeléctrica, eólica, solar y nuclear. La marina es todavía marginal —el mismo lugar que ocupa la geotermia en el mapa de renovables.
+      </p>
+    </section>
+
+    <!-- SEC 03 · POTENCIA GENERADA -->
+    <section class="reveal mb-16" id="sec03">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-num">03</span>
+        <div class="accent-line"></div>
+        <h2 class="font-heading text-xl md:text-2xl font-bold text-white uppercase tracking-tight">Potencia y rol en la matriz</h2>
+      </div>
+      <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed mb-4">
+        En el mundo, la energía marina aporta <strong class="text-nucleo-accentLight">menos del 0,01% de la electricidad global</strong>. Es una fuente marginal incluso entre las renovables, pero con casos puntuales muy elocuentes:
+      </p>
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm" style="font-family:'Inter',sans-serif; border-collapse: collapse;">
+          <thead>
+            <tr style="border-bottom: 2px solid rgba(30,64,175,0.5);">
+              <th class="text-left py-2 pr-4 text-nucleo-accent uppercase tracking-wider text-[10px] font-bold">Planta</th>
+              <th class="text-left py-2 pr-4 text-nucleo-accent uppercase tracking-wider text-[10px] font-bold">País</th>
+              <th class="text-left py-2 pr-4 text-nucleo-accent uppercase tracking-wider text-[10px] font-bold">Potencia</th>
+              <th class="text-left py-2 pr-4 text-nucleo-accent uppercase tracking-wider text-[10px] font-bold">Tipo</th>
+              <th class="text-left py-2 pr-4 text-nucleo-accent uppercase tracking-wider text-[10px] font-bold">Año</th>
+            </tr>
+          </thead>
+          <tbody class="text-nucleo-silver">
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+              <td class="py-2 pr-4">La Rance</td>
+              <td class="py-2 pr-4">Francia</td>
+              <td class="py-2 pr-4"><strong class="text-nucleo-accentLight">240 MW</strong></td>
+              <td class="py-2 pr-4">Mareomotriz (dique)</td>
+              <td class="py-2 pr-4">1966</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+              <td class="py-2 pr-4">Sihwa Lake</td>
+              <td class="py-2 pr-4">Corea del Sur</td>
+              <td class="py-2 pr-4"><strong class="text-nucleo-accentLight">254 MW</strong></td>
+              <td class="py-2 pr-4">Mareomotriz (dique)</td>
+              <td class="py-2 pr-4">2011</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+              <td class="py-2 pr-4">MeyGen</td>
+              <td class="py-2 pr-4">Reino Unido (Escocia)</td>
+              <td class="py-2 pr-4"><strong class="text-nucleo-accentLight">6 MW</strong></td>
+              <td class="py-2 pr-4">Mareomotriz (flujo)</td>
+              <td class="py-2 pr-4">2017</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+              <td class="py-2 pr-4">Agucadoura</td>
+              <td class="py-2 pr-4">Portugal</td>
+              <td class="py-2 pr-4"><strong class="text-nucleo-accentLight">2,25 MW</strong></td>
+              <td class="py-2 pr-4">Undimotriz (Pelamis)</td>
+              <td class="py-2 pr-4">2008 (desguazada)</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-4">SDE Sea</td>
+              <td class="py-2 pr-4">India (golfo de Khambhat)</td>
+              <td class="py-2 pr-4"><strong class="text-nucleo-accentLight">— (piloto)</strong></td>
+              <td class="py-2 pr-4">Mareomotriz (flujo)</td>
+              <td class="py-2 pr-4">2024 (en pruebas)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed mb-4">
+        La planta de <strong class="text-nucleo-accentLight">La Rance</strong>, en Francia, sigue siendo la escuela: 240 MW operativos desde 1966, después de más de medio siglo de servicio. La de <strong class="text-nucleo-accentLight">Sihwa</strong> (Corea) la supera en potencia pero es técnicamente similar: un dique con turbinas bulbo. En los dos casos se necesitó una bahía con más de 5 metros de amplitud de marea.
+      </p>
+      <div class="pull-quote my-8">
+        "La energía del mar es una promesa enorme que la ingeniería todavía no terminó de hacer rentable a gran escala."
+      </div>
+      <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed">
+        En <strong class="text-nucleo-accentLight">Argentina</strong>: <span class="inline-stat">0%</span> de la matriz. La Patagonia atlántica tiene potencial mareomotriz interesante, pero la conexión a la red y la obra civil lo hacen inviable hoy. Para compararla con el resto, mirá la <a href="../energias.html#sec01" class="text-nucleo-accent underline decoration-dotted underline-offset-4 hover:text-nucleo-accentLight">tabla de generación eléctrica 2024</a> o la sección de <a href="../energias.html#sec03" class="text-nucleo-accent underline decoration-dotted underline-offset-4 hover:text-nucleo-accentLight">emisiones de CO₂ por fuente</a>.
+      </p>
+    </section>
+
+    <!-- SEC 04 · VENTAJAS Y DESVENTAJAS -->
+    <section class="reveal mb-16" id="sec04">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-num">04</span>
+        <div class="accent-line"></div>
+        <h2 class="font-heading text-xl md:text-2xl font-bold text-white uppercase tracking-tight">Ventajas y desventajas</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="p-5 bg-nucleo-dark border" style="border-color: rgba(38,166,154,0.4);">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="iconify" style="color: #26A69A;" data-icon="lucide:check-circle-2" data-width="20"></span>
+            <h3 class="font-heading text-lg font-bold text-white">Ventajas</h3>
+          </div>
+          <ul class="space-y-2 text-sm text-nucleo-silver">
+            <li class="flex items-start gap-2">
+              <span style="color:#26A69A;">✓</span>
+              <span><strong class="text-white">Predecible al 100%</strong>: las mareas se conocen con siglos de anticipación. La generación es planificable, no intermitente como el viento o el sol.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span style="color:#26A69A;">✓</span>
+              <span><strong class="text-white">Alta densidad energética</strong>: el agua de mar es 800 veces más densa que el aire, así que se necesita mucho menos volumen para obtener la misma potencia que con viento.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span style="color:#26A69A;">✓</span>
+              <span><strong class="text-white">Bajas emisiones</strong>: 5–25 g CO₂/kWh, comparable con la eólica. La huella de carbono es de la obra civil, no de la operación.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span style="color:#26A69A;">✓</span>
+              <span><strong class="text-white">Vida útil muy larga</strong>: La Rance lleva más de 55 años operando. Es una de las fuentes con mejor retorno por infraestructura.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span style="color:#26A69A;">✓</span>
+              <span><strong class="text-white">Doble uso del dique</strong>: protege la costa de tormentas y se puede combinar con un puente carretero.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="p-5 bg-nucleo-dark border" style="border-color: rgba(220,38,38,0.4);">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="iconify" style="color: #F87171;" data-icon="lucide:x-circle" data-width="20"></span>
+            <h3 class="font-heading text-lg font-bold text-white">Desventajas</h3>
+          </div>
+          <ul class="space-y-2 text-sm text-nucleo-silver">
+            <li class="flex items-start gap-2">
+              <span style="color:#F87171;">✗</span>
+              <span><strong class="text-white">Muy pocos sitios aptos</strong>: hacen falta bahías con más de 5 m de amplitud. En el mundo son contadas con los dedos de la mano.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span style="color:#F87171;">✗</span>
+              <span><strong class="text-white">Obra civil cara</strong>: construir un dique de varios kilómetros en el mar es muchísimo más caro que levantar un parque eólico en tierra.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span style="color:#F87171;">✗</span>
+              <span><strong class="text-white">Impacto ambiental costero</strong>: cambia la circulación del agua, afecta ecosistemas de estuario, peces y aves migratorias. La turbina puede herir mamíferos marinos.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span style="color:#F87171;">✗</span>
+              <span><strong class="text-white">Generación pulsante</strong>: se corta cada 6 horas cuando la marea cambia de sentido (salvo centrales con bidireccionalidad bien resuelta).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span style="color:#F87171;">✗</span>
+              <span><strong class="text-white">Tecnología poco probada a escala</strong>: la undimotriz lleva 30 años de prototipos. La mayoría fracasó por corrosión, fatiga de materiales o costo.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed mt-6">
+        En el balance, la energía marina es <strong class="text-nucleo-accentLight">una pieza del rompecabezas renovable</strong>: no va a reemplazar a la hidro, la eólica ni la nuclear, pero en costas con buena amplitud de marea puede ser un complemento confiable y predecible.
+      </p>
+    </section>
+
+    <!-- SEC 05 · MODELO 3D INTERACTIVO -->
+    <section class="reveal mb-16" id="sec05">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-num">05</span>
+        <div class="accent-line"></div>
+        <h2 class="font-heading text-xl md:text-2xl font-bold text-white uppercase tracking-tight">Modelo 3D interactivo</h2>
+      </div>
+      <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed mb-4">
+        Explorá una <strong class="text-nucleo-accentLight">central mareomotriz</strong> en 3D: el dique con sus turbinas bulbo, el embalse que se llena con la marea entrante y se vacía con la bajamar, y la costa. Recorré la escena y observá cómo la diferencia de altura entre ambos lados del dique es la que mueve las turbinas.
+      </p>
+      <div class="dato-box mb-5">
+        <span class="dato-label">Modelo educativo</span>
+        <p>La maqueta es representativa del esquema clásico de una central mareomotriz (similar a La Rance, Francia, 240 MW, 1966) y permite visualizar cómo la energía gravitatoria del sistema Sol–Luna se transforma en electricidad en una turbina.</p>
+      </div>
+      <div class="energy3d-shell" id="marinaModelShell">
+        <div class="energy3d-status" id="marinaModelStatus" role="status" aria-live="polite">
+          <strong id="marinaModelStatusTitle">Cargando modelo 3D…</strong>
+          <p id="marinaModelStatusText">Preparando la central mareomotriz y sus controles interactivos.</p>
+          <div class="energy3d-status-actions">
+            <button type="button" class="energy3d-button" id="marinaModelRetry">Reintentar</button>
+            <a class="energy3d-button" id="marinaModelOpen" href="modelo3D_mareomotriz/maqueta-mareomotriz-3d-v2.html?v=20260827" target="_blank" rel="noopener noreferrer">Abrir aparte</a>
+          </div>
+        </div>
+        <div class="energy3d-actions">
+          <button type="button" class="energy3d-button energy3d-enter" id="marinaModelEnter">
+            <span class="iconify" data-icon="lucide:maximize-2" data-width="14"></span>
+            Pantalla completa
+          </button>
+          <button type="button" class="energy3d-button energy3d-back" id="marinaModelBack">
+            <span class="iconify" data-icon="lucide:arrow-left" data-width="14"></span>
+            Volver a la página
+          </button>
+        </div>
+        <iframe
+          id="marinaModelFrame"
+          class="energy3d-frame"
+          src="modelo3D_mareomotriz/maqueta-mareomotriz-3d-v2.html?v=20260827"
+          title="Modelo 3D interactivo de una central mareomotriz"
+          loading="eager"
+          allow="fullscreen" referrerpolicy="no-referrer"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- CONCEPTOS CLAVE -->
+    <div class="reveal mb-10" style="background: rgba(30,64,175,0.04); border: 1px solid rgba(30,64,175,0.15); border-left: 3px solid #1E40AF; padding: 1.5rem 2rem;">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="iconify text-nucleo-accent" data-icon="lucide:lightbulb" data-width="18"></span>
+        <h3 class="font-heading text-lg font-bold text-white uppercase tracking-tight">Conceptos clave</h3>
+      </div>
+      <ul class="space-y-2 text-base text-nucleo-silver">
+        <li class="flex items-start gap-2">
+          <span class="text-nucleo-accent mt-0.5 text-sm">✦</span>
+          <span><strong class="text-nucleo-accentLight">Energía marina</strong> agrupa dos tecnologías: <strong class="text-nucleo-accentLight">mareomotriz</strong> (mareas gravitatorias Sol–Luna) y <strong class="text-nucleo-accentLight">undimotriz</strong> (energía cinética y potencial de las olas).</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-nucleo-accent mt-0.5 text-sm">✦</span>
+          <span>La potencia teórica es la misma que la hidroeléctrica: <span class="inline-stat">P = ρ g Q h</span>, pero con la amplitud de marea como "salto" y el agua de mar (ρ ≈ 1 025 kg/m³).</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-nucleo-accent mt-0.5 text-sm">✦</span>
+          <span>Casos escuela: <strong class="text-nucleo-accentLight">La Rance (Francia, 240 MW, 1966)</strong> y <strong class="text-nucleo-accentLight">Sihwa (Corea, 254 MW, 2011)</strong>. En Argentina: 0% de la matriz, sin plantas operativas.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-nucleo-accent mt-0.5 text-sm">✦</span>
+          <span>Ventaja principal: <strong class="text-nucleo-accentLight">predecible al 100%</strong> (las mareas se conocen con siglos de anticipación). Límite principal: hacen falta bahías con más de 5 m de amplitud, que son muy escasas.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-nucleo-accent mt-0.5 text-sm">✦</span>
+          <span>Potencial argentino: costa patagónica (Golfo San Jorge, San Matías, Estrecho de Magallanes) con amplitudes de 4–8 m, pero sin proyectos concretos por costos de obra civil y lejanía de la red.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- TEMAS RELACIONADOS -->
+    <div class="reveal mb-10">
+      <h3 class="font-heading text-lg font-bold text-white uppercase tracking-tight mb-4 flex items-center gap-2">
+        <span class="iconify text-nucleo-accent" data-icon="lucide:link" data-width="16"></span>
+        Temas Relacionados
+      </h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="../energias.html" class="block p-4 border border-white/5 hover:border-nucleo-accent/30 bg-nucleo-dark hover:bg-nucleo-mid transition-all duration-200 no-underline">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-nucleo-accent" style="font-family:'Inter',sans-serif;">Todas las Fuentes</span>
+          <p class="text-sm text-nucleo-silver mt-1">El mapa completo de la matriz energética argentina</p>
+        </a>
+        <a href="hidroelectrica.html" class="block p-4 border border-white/5 hover:border-nucleo-accent/30 bg-nucleo-dark hover:bg-nucleo-mid transition-all duration-200 no-underline">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-nucleo-accent" style="font-family:'Inter',sans-serif;">Hidroeléctrica</span>
+          <p class="text-sm text-nucleo-silver mt-1">La "hermana" de agua dulce: misma ecuación, otra fuente</p>
+        </a>
+        <a href="eolica.html" class="block p-4 border border-white/5 hover:border-nucleo-accent/30 bg-nucleo-dark hover:bg-nucleo-mid transition-all duration-200 no-underline">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-nucleo-accent" style="font-family:'Inter',sans-serif;">Eólica</span>
+          <p class="text-sm text-nucleo-silver mt-1">Otra renovable con el mismo planteo de densidad del medio</p>
+        </a>
+        <a href="geotermia.html" class="block p-4 border border-white/5 hover:border-nucleo-accent/30 bg-nucleo-dark hover:bg-nucleo-mid transition-all duration-200 no-underline">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-nucleo-accent" style="font-family:'Inter',sans-serif;">Geotermia</span>
+          <p class="text-sm text-nucleo-silver mt-1">Otra renovable de nicho, sin desarrollo masivo en Argentina</p>
+        </a>
+      </div>
+    </div>
+
+    <nav class="grid sm:grid-cols-2 gap-4 mb-12 mt-16">
+      <a href="biomasa.html" class="sibling-link sibling-link-biomasa text-nucleo-silverDark hover:text-white">
+        <span class="iconify" data-icon="lucide:arrow-left" data-width="20" style="color:#26A69A;"></span>
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-nucleo-silverDark font-semibold" style="font-family:'Inter',sans-serif; color:#26A69A;">Fuente anterior</div>
+          <div class="font-heading text-lg font-bold text-white">← Biomasa</div>
+        </div>
+      </a>
+      <a href="geotermia.html" class="sibling-link sibling-link-geotermia text-nucleo-silverDark hover:text-white justify-end text-right">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.2em] font-semibold" style="font-family:'Inter',sans-serif; color:#FF6E40;">Fuente siguiente</div>
+          <div class="font-heading text-lg font-bold text-white">Geotermia →</div>
+        </div>
+        <span class="iconify" data-icon="lucide:arrow-right" data-width="20" style="color:#FF6E40;"></span>
+      </a>
+    </nav>
+
+  </main>
+</div>
+
+<footer class="relative py-8 bg-nucleo-black border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 bg-nucleo-accent flex items-center justify-center rounded-sm glow-blue">
+          <span class="iconify text-white" data-icon="lucide:waves" data-width="14"></span>
+        </div>
+        <span class="font-heading font-bold text-sm tracking-wider text-white uppercase">Energía Nuclear</span>
+        <span class="text-[11px] text-nucleo-silverDark ml-2">Energía Marina</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="../../inicio.html" class="text-[11px] uppercase tracking-wider text-nucleo-silverDark hover:text-nucleo-accent transition-colors">Inicio</a>
+        <a href="../energias.html" class="text-[11px] uppercase tracking-wider text-nucleo-silverDark hover:text-nucleo-accent transition-colors">Otras Energías</a>
+        <a href="geotermia.html" class="text-[11px] uppercase tracking-wider text-nucleo-silverDark hover:text-nucleo-accent transition-colors">Geotermia</a>
+        <span class="text-[11px] uppercase tracking-wider text-nucleo-silverDark">Prof. Pereyra, Javier</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){var b=document.getElementById('reading-bar');if(!b)return;function u(){var t=document.documentElement,h=t.scrollHeight-t.clientHeight;if(h<=0)return;b.style.width=Math.min(100,Math.round(window.scrollY/h*100))+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+(function(){
+  var els = document.querySelectorAll('section.reveal, div.reveal');
+  if (!els.length) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function(el){ obs.observe(el); });
+})();
+</script>
+<script>
+(function(){
+  var btn = document.getElementById('tocMobileBtn');
+  var overlay = document.getElementById('tocOverlay');
+  var close = document.getElementById('tocClose');
+  if (!btn || !overlay) return;
+  btn.addEventListener('click', function(){ overlay.classList.add('open'); document.body.style.overflow='hidden'; });
+  close.addEventListener('click', function(){ overlay.classList.remove('open'); document.body.style.overflow=''; });
+  overlay.querySelectorAll('.toc-mobile-link').forEach(function(l){ l.addEventListener('click', function(){ overlay.classList.remove('open'); document.body.style.overflow=''; }); });
+})();
+(function(){
+  var links = document.querySelectorAll('.toc-inner a');
+  if (!links.length) return;
+  var sections = [];
+  links.forEach(function(link){
+    var id = link.getAttribute('href');
+    if (id) { var el = document.querySelector(id); if (el) sections.push({ el: el, link: link }); }
+  });
+  if (!sections.length) return;
+  var current = null;
+  function update(){
+    var top = window.scrollY + 120;
+    var active = sections[0];
+    for (var i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].el.offsetTop <= top) { active = sections[i]; break; }
+    }
+    if (active !== current) {
+      if (current) current.link.classList.remove('active');
+      active.link.classList.add('active');
+      current = active;
+    }
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  update();
+})();
+</script>
+<script>
+(function(){
+  var shell = document.getElementById('marinaModelShell');
+  var frame = document.getElementById('marinaModelFrame');
+  var status = document.getElementById('marinaModelStatus');
+  var statusTitle = document.getElementById('marinaModelStatusTitle');
+  var statusText = document.getElementById('marinaModelStatusText');
+  var statusActions = status ? status.querySelector('.energy3d-status-actions') : null;
+  var enter = document.getElementById('marinaModelEnter');
+  var back = document.getElementById('marinaModelBack');
+  var retry = document.getElementById('marinaModelRetry');
+  if (!shell || !frame || !status) return;
+
+  function markReady(){ status.classList.add('is-ready'); }
+  function markError(msg){
+    status.classList.remove('is-ready');
+    if (statusTitle) statusTitle.textContent = 'No se pudo cargar el modelo 3D';
+    if (statusText) statusText.textContent = msg || 'Revisá tu conexión y reintentá, o abrilo en una pestaña aparte.';
+    if (statusActions) statusActions.classList.add('is-visible');
+  }
+
+  var loadTimer = window.setTimeout(function(){
+    if (!frame.dataset.loaded) markError('La maqueta está tardando en responder. Reintentá o abrilo en una pestaña aparte.');
+  }, 15000);
+
+  frame.addEventListener('load', function(){
+    frame.dataset.loaded = '1';
+    window.clearTimeout(loadTimer);
+    window.setTimeout(markReady, 350);
+  });
+  frame.addEventListener('error', function(){
+    window.clearTimeout(loadTimer);
+    markError();
+  });
+
+  if (retry) retry.addEventListener('click', function(){
+    status.classList.remove('is-ready');
+    if (statusActions) statusActions.classList.remove('is-visible');
+    if (statusTitle) statusTitle.textContent = 'Cargando modelo 3D…';
+    if (statusText) statusText.textContent = 'Preparando la central mareomotriz y sus controles interactivos.';
+    frame.dataset.loaded = '';
+    var src = frame.getAttribute('src');
+    frame.setAttribute('src', src + (src.indexOf('?') >= 0 ? '&' : '?') + 'r=' + Date.now());
+  });
+
+  function openFull(){
+    if (shell.requestFullscreen) shell.requestFullscreen();
+    else if (shell.webkitRequestFullscreen) shell.webkitRequestFullscreen();
+    else if (shell.msRequestFullscreen) shell.msRequestFullscreen();
+  }
+  function closeFull(){
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  }
+  if (enter) enter.addEventListener('click', openFull);
+  if (back) back.addEventListener('click', closeFull);
+  document.addEventListener('fullscreenchange', function(){
+    if (!document.fullscreenElement) { /* volver a la página, el botón se ocupa */ }
+  });
+})();
+</script>
+</body>
+</html>
