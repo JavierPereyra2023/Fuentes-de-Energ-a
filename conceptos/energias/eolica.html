@@ -377,19 +377,19 @@
         <h2 class="font-heading text-xl md:text-2xl font-bold text-white uppercase tracking-tight">Modelo 3D interactivo</h2>
       </div>
       <p class="text-lg md:text-xl text-nucleo-silver leading-relaxed mb-4">
-        Explorá un <strong class="text-nucleo-accentLight">parque eólico</strong> en 3D: las turbinas con sus palas girando, la góndola y la torre, la subestación y el tendido que lleva la energía a la red. Recorré la escena desde distintos ángulos y observá cómo varía la velocidad de giro según la intensidad del viento.
+        Explorá un <strong class="text-nucleo-accentLight">parque eólico</strong> en la estepa patagónica con turbinas de 3,6 MW a escala real: 126 m de diámetro de rotor y el buje a 105 m de altura. Mové la velocidad y la dirección del viento y mirá cómo cambian la potencia, el giro del rotor y el ángulo de las palas; activá <em>Ver por dentro</em> para conocer la multiplicadora, el freno y el generador dentro de la góndola.
       </p>
       <div class="dato-box mb-5">
         <span class="dato-label">Modelo educativo</span>
-        <p>La escena es representativa del funcionamiento general de un parque eólico y permite relacionar la energía cinética del viento con la generación eléctrica.</p>
+        <p>Los números salen de la física: la potencia del viento es \( P = \tfrac{1}{2}\,\rho A v^3 \) y ninguna turbina puede aprovechar más del 59,3 % (límite de Betz). El modelo muestra la curva de potencia, el flujo de aire que se frena al atravesar el rotor y las pérdidas cuando una turbina queda en la estela de otra.</p>
       </div>
       <div class="energy3d-shell" id="eolicModelShell">
         <div class="energy3d-status" id="eolicModelStatus" role="status" aria-live="polite">
           <strong id="eolicModelStatusTitle">Cargando modelo 3D…</strong>
-          <p id="eolicModelStatusText">Preparando el parque eólico y sus controles interactivos.</p>
+          <p id="eolicModelStatusText">Preparando el aerogenerador y sus controles interactivos.</p>
           <div class="energy3d-status-actions">
             <button type="button" class="energy3d-button" id="eolicModelRetry">Reintentar</button>
-            <a class="energy3d-button" id="eolicModelOpen" href="modelo3D_eolico/parque-eolico-3d.html?v=20260819" target="_blank" rel="noopener noreferrer">Abrir aparte</a>
+            <a class="energy3d-button" id="eolicModelOpen" href="modelo3D_eolico/aerogenerador-3d.html?v=20261216" target="_blank" rel="noopener noreferrer">Abrir aparte</a>
           </div>
         </div>
         <div class="energy3d-actions">
@@ -405,7 +405,7 @@
         <iframe
           id="eolicModelFrame"
           class="energy3d-frame"
-          src="modelo3D_eolico/parque-eolico-3d.html?v=20260819"
+          src="modelo3D_eolico/aerogenerador-3d.html?v=20261216"
           title="Modelo 3D interactivo de un parque eólico"
           loading="eager"
           allow="fullscreen" referrerpolicy="no-referrer"
@@ -575,12 +575,12 @@
     clearInterval(readyQuery);
     status.classList.remove('is-ready', 'has-error');
     statusTitle.textContent = 'Cargando modelo 3D…';
-    statusText.textContent = 'Preparando el parque eólico y sus controles interactivos.';
+    statusText.textContent = 'Preparando el aerogenerador y sus controles interactivos.';
     loadTimer = setTimeout(function(){
       clearInterval(readyQuery);
       status.classList.add('has-error');
       statusTitle.textContent = 'El modelo está tardando demasiado';
-      statusText.textContent = 'Podés reintentar la carga o abrir el parque eólico en una pestaña independiente.';
+      statusText.textContent = 'Podés reintentar la carga o abrir el modelo en una pestaña independiente.';
     }, 18000);
     readyQuery = setInterval(askIfReady, 300);
     askIfReady();

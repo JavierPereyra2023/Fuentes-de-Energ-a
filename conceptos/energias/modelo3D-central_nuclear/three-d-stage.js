@@ -156,24 +156,8 @@
       this._err = document.createElement('div');
       this._err.className = 'err';
       root.appendChild(this._err);
-      const note = document.createElement('div');
-      note.className = 'note';
-      note.textContent = 'Drag to orbit · scroll to zoom · right-drag to pan';
-      root.appendChild(note);
-      this._toolbar = document.createElement('div');
-      this._toolbar.className = 'toolbar';
-      this._objBtn = document.createElement('button');
-      this._objBtn.type = 'button';
-      this._objBtn.textContent = 'Download OBJ + MTL';
-      this._objBtn.addEventListener('click', () => this._runExport('obj'));
-      this._glbBtn = document.createElement('button');
-      this._glbBtn.type = 'button';
-      this._glbBtn.textContent = 'Download GLB';
-      this._glbBtn.addEventListener('click', () => this._runExport('glb'));
-      this._toolbar.appendChild(this._objBtn);
-      this._toolbar.appendChild(this._glbBtn);
-      root.appendChild(this._toolbar);
-      this._setButtonsEnabled(false);
+      // La página ya muestra su propia ayuda en castellano; no se agrega la nota
+      // en inglés ni la barra de descarga OBJ/GLB (no hace falta para clase).
       /** Resolves with { THREE } once the scene is live — build the model
        *  in `await stage.ready` so nothing races the library load. */
       this.ready = new Promise((resolve, reject) => {
@@ -195,9 +179,8 @@
       this._boot().catch((err) => {
         this._err.style.display = 'flex';
         this._err.textContent =
-          'three.js failed to load.\n' +
-          'Check that the pinned <script type="importmap"> from the usage ' +
-          'notes is in <head> before any module script.\n\n' +
+          'No se pudo cargar la biblioteca 3D (three.js).\n' +
+          'Revisá la conexión a internet y recargá la página.\n\n' +
           String(err && err.message ? err.message : err);
         this._readyReject(err);
       });
@@ -219,9 +202,10 @@
         alpha: true,
         preserveDrawingBuffer: true,
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const mobileDpr = window.matchMedia('(max-width: 720px)').matches ? 1.35 : 2;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileDpr));
       renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
       this._renderer = renderer;
       this.shadowRoot.insertBefore(renderer.domElement, this._err);
 
@@ -345,8 +329,8 @@
     }
 
     _setButtonsEnabled(on) {
-      this._objBtn.disabled = !on;
-      this._glbBtn.disabled = !on;
+      if (this._objBtn) this._objBtn.disabled = !on;
+      if (this._glbBtn) this._glbBtn.disabled = !on;
     }
 
     /** Every mesh and material needs a unique name for o/usemtl lines —
