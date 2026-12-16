@@ -931,7 +931,7 @@ if (renderer) {
 }
 
 // ---------- Simulación ----------
-const sim = { t: 0, vEff: ui.speed, pSmooth: 0, yawTarget: 0, park: PARK.map(() => 0), parkP: 0, wakeLoss: 0 };
+const sim = { t: 0, vEff: ui.speed, vMain: ui.speed, yawTarget: 0, park: PARK.map(() => 0), parkP: 0, wakeLoss: 0 };
 const flowState = { a: 0 };
 
 function gustFactor(t) {
@@ -952,15 +952,16 @@ function step(dt) {
     total += st.p; ideal += free;
     const t = turbines[i];
     if (t) {
-      t.rpm += (st.rpm - t.rpm) * (1 - Math.exp(-dt / 3.5));
+      t.rpm += (st.rpm - t.rpm) * (1 - Math.exp(-dt / 1.5));
       t.pitch += (st.pitch - t.pitch) * (1 - Math.exp(-dt / 1.6));
     }
     sim.park[i] = vi;
   });
   sim.parkP = total;
   sim.wakeLoss = ideal > 0 ? 1 - total / ideal : 0;
+  // la inercia del rotor suaviza lo que se muestra en el panel
+  sim.vMain += (winds[0] - sim.vMain) * (1 - Math.exp(-dt / 1.2));
   const s0 = PHYS.state(winds[0]);
-  sim.pSmooth += (s0.p - sim.pSmooth) * (1 - Math.exp(-dt / 1.2));
   flowState.a = s0.mode === 'stop' ? 0.02 : PHYS.induction(s0.p / PHYS.ETA / Math.max(1, s0.pw));
 }
 
@@ -1190,18 +1191,18 @@ const STATE_TEXT = {
 };
 let lastMode = '';
 function updatePanel() {
-  const v0 = sim.park[0];
+  const v0 = renderer ? sim.vMain : sim.park[0];
   const s = PHYS.state(v0);
   const t = main || { rpm: s.rpm, pitch: s.pitch };
   const rpm = renderer ? t.rpm : s.rpm, pitch = renderer ? t.pitch : s.pitch;
   const tip = rpm * 2 * Math.PI / 60 * PHYS.R;
   if (s.mode !== lastMode) { const st = $('state'); st.className = 'state ' + STATE_TEXT[s.mode][0]; st.textContent = STATE_TEXT[s.mode][1]; lastMode = s.mode; }
-  const pEl = renderer ? sim.pSmooth : s.p;
+  const pEl = s.p;
   $('pEl').textContent = fmtPower(pEl);
   $('dV').textContent = `${fmt(v0)} m/s (${fmt(v0 * 3.6, 0)} km/h)`;
   $('dPw').textContent = fmtPower(s.pw);
   $('dBetz').textContent = fmtPower(s.betz);
-  $('dCp').textContent = s.pw > 1 ? fmt(pEl / s.pw, 2) : '–';
+  $('dCp').textContent = s.pw > 1 ? fmt(s.cp, 2) : '–';
   $('dRpm').textContent = `${fmt(rpm)} rpm`;
   $('dTip').textContent = `${fmt(tip, 0)} m/s (${fmt(tip * 3.6, 0)} km/h)`;
   $('dTsr').textContent = v0 > 0.3 ? fmt(tip / v0, 1) : '–';
